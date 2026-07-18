@@ -1,0 +1,205 @@
+{
+  "main": {
+    "id": "f9fc628f59f7f6b6",
+    "type": "split",
+    "children": [
+      {
+        "id": "60e3d7fd33485121",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "80e38003d9a15d75",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Nová karta"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "827042d8ff9737e5",
+    "type": "split",
+    "children": [
+      {
+        "id": "85dbdd3436d79d6e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1eab3d2ba5f31e4e",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Průzkumník souborů"
+            }
+          },
+          {
+            "id": "cdb9036251b46ca8",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Hledat"
+            }
+          },
+          {
+            "id": "85663b3911d7d23f",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Záložky"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "18639454fed999b6",
+    "type": "split",
+    "children": [
+      {
+        "id": "6ecb81df6d80c375",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "76f9d49418a53419",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Zpětné odkazy"
+            }
+          },
+          {
+            "id": "b908a0e288e92b14",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Odchozí odkazy"
+            }
+          },
+          {
+            "id": "d54e233bbb9211bd",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Štítky"
+            }
+          },
+          {
+            "id": "276e77f905c3f630",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Všechny vlastnosti"
+            }
+          },
+          {
+            "id": "c2ff8d8157595d04",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Přehled"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Otevřít rychlé přepínání": false,
+      "graph:Otevřít graf": false,
+      "canvas:Vytvořit nový canvas": false,
+      "daily-notes:Otevřít dnešní poznámku": false,
+      "templates:Vložit šablonu": false,
+      "command-palette:Otevřít paletu příkazů": false,
+      "bases:Vytvořit novou základnu": false
+    }
+  },
+  "active": "1eab3d2ba5f31e4e",
+  "lastOpenFiles": [
+    "Filozofie_pro_debaty/06_prakticky_debatni_trenazer/metabox.md",
+    "Filozofie_pro_debaty/06_prakticky_debatni_trenazer/notes",
+    "Filozofie_pro_debaty/06_prakticky_debatni_trenazer/tasks.md",
+    "Filozofie_pro_debaty/05_argumentacni_fauly_a_jak_jim_celit/tasks.md",
+    "Filozofie_pro_debaty/05_argumentacni_fauly_a_jak_jim_celit/notes",
+    "Filozofie_pro_debaty/05_argumentacni_fauly_a_jak_jim_celit/metabox.md",
+    "Filozofie_pro_debaty/04_epistemologie_co_muzeme_vedet/tasks.md",
+    "Filozofie_pro_debaty/04_epistemologie_co_muzeme_vedet/notes",
+    "Filozofie_pro_debaty/04_epistemologie_co_muzeme_vedet/metabox.md",
+    "Filozofie_pro_debaty/03_politicka_filozofie_spolecenska_smlouva/tasks.md",
+    "Filozofie_pro_debaty/03_politicka_filozofie_spolecenska_smlouva/notes",
+    "Filozofie_pro_debaty/03_politicka_filozofie_spolecenska_smlouva/metabox.md",
+    "Filozofie_pro_debaty/02_etike_systemy_utilitarismus_vs_deontologie/tasks.md",
+    "Filozofie_pro_debaty/02_etike_systemy_utilitarismus_vs_deontologie/notes",
+    "Filozofie_pro_debaty/02_etike_systemy_utilitarismus_vs_deontologie/metabox.md",
+    "Filozofie_pro_debaty/01_zaklady_logiky_a_stavba_argumentu/tasks.md",
+    "Filozofie_pro_debaty/01_zaklady_logiky_a_stavba_argumentu/notes",
+    "Filozofie_pro_debaty/01_zaklady_logiky_a_stavba_argumentu/metabox.md",
+    "Filozofie_pro_debaty/_roadmap.md",
+    "Filozofie_pro_debaty/06_prakticky_debatni_trenazer",
+    "Filozofie_pro_debaty/05_argumentacni_fauly_a_jak_jim_celit",
+    "Filozofie_pro_debaty/04_epistemologie_co_muzeme_vedet",
+    "Filozofie_pro_debaty/03_politicka_filozofie_spolecenska_smlouva"
+  ]
+}

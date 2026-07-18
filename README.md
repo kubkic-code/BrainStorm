@@ -35,6 +35,7 @@ Otevři složku `vault/` jako nový vault v Obsidianu.
 ```bash
 py run.py learn "Chci znát 70% základů filozofie pro debaty"
 ```
+Agent-plánovač se tě zeptá na pár upřesňujících otázek (např. kolik máš času, jaký jsi level). Až budeš s navrženým plánem spokojený, stačí napsat **"hotovo"**, **"schvaluji"** nebo **"vygeneruj"** (nebo cokoliv podobného) a systém vytvoří kompletní strukturu tvého nového předmětu v Obsidianu!
 
 ---
 

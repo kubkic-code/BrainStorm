@@ -28,7 +28,7 @@ SYSTEM_PATH: Path = VAULT_PATH / "_system"
 
 # ── Gemini API ─────────────────────────────────────────────────────────
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL: str = "gemini-2.5-flash"
+GEMINI_MODEL: str = "gemini-flash-latest"
 GEMINI_EMBEDDING_MODEL: str = "text-embedding-004"
 
 # ── Nastavení agentů ──────────────────────────────────────────────────

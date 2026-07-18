@@ -142,7 +142,9 @@ def learn(
     console.print()
     console.print(
         "[dim]💡 Odpovídej na otázky plánovače.\n"
-        "   Napiš [bold]'hotovo'[/bold] pro vygenerování roadmapy.\n"
+        "   Až budeš spokojený, napiš cokoliv souhlasného\n"
+        "   (např. [bold]'hotovo'[/bold], [bold]'schvaluji'[/bold], "
+        "[bold]'vygeneruj'[/bold], ...).\n"
         "   Napiš [bold]'konec'[/bold] pro ukončení.[/dim]"
     )
 
@@ -163,11 +165,19 @@ def learn(
             console.print("[yellow]👋 Session ukončena.[/yellow]")
             raise typer.Exit(0)
 
-        # Generování roadmapy
-        if stripped.lower() in ("hotovo", "done", "generuj", "generate", "go"):
+        # ── Detekce schválení (AI-powered) ───────────────────────────
+        with console.status("[cyan]Analyzuji odpověď...[/cyan]"):
+            is_approval = _planner.detect_approval(stripped)
+
+        if is_approval:
+            console.print()
+            console.print(
+                "[bold green]✅ Plán schválen![/bold green] "
+                "[cyan]Přecházím na generování roadmapy...[/cyan]"
+            )
             break
 
-        # Pokračování konverzace
+        # Pokračování konverzace (uživatel ještě nedal souhlas)
         with console.status("[cyan]Plánovač přemýšlí...[/cyan]"):
             try:
                 response = orchestrator.continue_conversation(stripped)

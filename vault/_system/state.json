@@ -1,9 +1,18 @@
 {
   "version": "0.1.0",
   "created": "2026-07-18T02:23:29.868758",
-  "active_roadmaps": [],
+  "active_roadmaps": [
+    {
+      "topic": "Filozofie pro debaty",
+      "goal": "Naučit se klíčové filozofické směry, logickou stavbu argumentů a jejich praktické využití v debatách při studiu 1 hodinu denně.",
+      "status": "in-progress",
+      "created": "2026-07-18T14:04:15.453476",
+      "current_step": 1,
+      "total_steps": 6
+    }
+  ],
   "stats": {
-    "total_sessions": 0,
+    "total_sessions": 1,
     "total_study_time_minutes": 0,
     "quizzes_passed": 0,
     "knowledge_notes": 0

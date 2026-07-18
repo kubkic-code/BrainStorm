@@ -138,6 +138,93 @@ class PlannerAgent(BaseAgent):
         """
         return self.send_message(user_response)
 
+    def detect_approval(self, user_input: str) -> bool:
+        """Detekuje, zda uživatel schvaluje plán a chce generovat roadmapu.
+
+        Používá dvoustupňovou detekci:
+        1. Rozšířený keyword matching (rychlý, bez API volání)
+        2. AI klasifikace přes Gemini (fallback, 1 API volání)
+
+        Args:
+            user_input: Zpráva od uživatele.
+
+        Returns:
+            True pokud uživatel schvaluje / chce generovat.
+        """
+        import json as _json
+        import logging as _logging
+
+        _logger = _logging.getLogger(__name__)
+
+        stripped = user_input.strip().lower()
+
+        # ── Stupeň 1: Keyword matching ───────────────────────────────
+        # Přesné shody (rychlé, žádné API volání)
+        exact_keywords: set[str] = {
+            "hotovo", "done", "generuj", "generate", "go",
+            "ano", "yes", "ok", "okay", "schvaluji", "souhlasím",
+            "souhlasim", "dobrý", "dobry", "super", "fajn",
+            "pokračuj", "pokracuj", "udělej to", "udelej to",
+            "start", "spusť", "spust", "vytvoř", "vytvor",
+            "vygeneruj", "jdeme na to", "jedem", "jedeme",
+        }
+        if stripped in exact_keywords:
+            _logger.debug("Approval detected via exact keyword: '%s'", stripped)
+            return True
+
+        # Fráze obsažené ve vstupu
+        approval_phrases: list[str] = [
+            "schvaluj", "souhlas", "generuj", "vygeneruj",
+            "vytvoř", "vytvor", "hotovo", "je to vše",
+            "je to vse", "to je vše", "to je vse", "to stačí",
+            "to staci", "můžeš generovat", "muzes generovat",
+            "plán je dobrý", "plan je dobry",
+            "udělej roadmap", "udelej roadmap",
+            "vytvor soubory", "vytvoř soubory",
+            "vygeneruj soubory", "generuj soubory",
+            "jdeme na to", "začni generovat", "zacni generovat",
+            "všechno", "vsechno",
+        ]
+        if any(phrase in stripped for phrase in approval_phrases):
+            _logger.debug("Approval detected via phrase match in: '%s'", stripped)
+            return True
+
+        # ── Stupeň 2: AI klasifikace (fallback) ─────────────────────
+        # Pokud keyword matching nic nenajde, zeptáme se Gemini
+        classification_prompt = (
+            "You are a classifier. The user is in a conversation with a learning "
+            "planner AI. Determine whether the following user message is an "
+            "APPROVAL/CONFIRMATION to generate the learning roadmap, or if it is "
+            "a regular CONVERSATION message (asking more questions, providing "
+            "more info, etc.).\n\n"
+            f'User message: "{user_input}"\n\n'
+            'Respond with EXACTLY one JSON object: {"approved": true} or {"approved": false}\n'
+            "Nothing else. No explanation."
+        )
+
+        try:
+            from google.genai import types as _types
+
+            config = _types.GenerateContentConfig(
+                response_mime_type="application/json",
+                temperature=0.0,
+            )
+            response = self._client.models.generate_content(
+                model=self._model,
+                contents=classification_prompt,
+                config=config,
+            )
+            result = _json.loads(response.text)
+            approved: bool = result.get("approved", False)
+            _logger.debug(
+                "AI classification for '%s': approved=%s", user_input, approved
+            )
+            return approved
+        except Exception as e:
+            _logger.warning("AI approval detection failed: %s", e)
+            # Bezpečný fallback — nepřerušovat konverzaci
+            return False
+
     def generate_roadmap(self) -> dict[str, Any]:
         """Vygeneruje strukturovanou roadmapu jako JSON.
 
