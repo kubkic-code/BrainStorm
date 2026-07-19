@@ -1,0 +1,30 @@
+{
+  "01_studium_algoritmu_videa": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "02_optimalizace_fb_plan": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "03_tvorba_obsahoveho_kalendare": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "04_tvorba_obsahu_zkouska": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  }
+}

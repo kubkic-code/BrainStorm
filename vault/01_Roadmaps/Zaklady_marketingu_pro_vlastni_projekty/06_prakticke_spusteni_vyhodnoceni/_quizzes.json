@@ -1,0 +1,30 @@
+{
+  "01_audit_vlastniho_webu": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "02_testovaci_kampan_simulace": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "03_vyhodnoceni_dat_kampane": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "04_marketingovy_plan_spusteni": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  }
+}

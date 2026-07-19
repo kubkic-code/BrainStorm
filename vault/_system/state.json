@@ -9,10 +9,39 @@
       "created": "2026-07-18T14:04:15.453476",
       "current_step": 1,
       "total_steps": 6
+    },
+    {
+      "topic": "Analýza běžeckých dat a spiroergometrie pro řízení tréninku",
+      "goal": "Detailně analyzovat běžecká data z Garmin hodinek a výsledky ze spiroergometrie pro efektivní řízení a optimalizaci tréninku.",
+      "status": "in-progress",
+      "created": "2026-07-18T15:21:57.134791",
+      "current_step": 1,
+      "total_steps": 5
+    },
+    {
+      "topic": "Základy marketingu pro vlastní projekty",
+      "goal": "Naučit se základy digitálního marketingu, sociálních sítí a placené reklamy tak, aby bylo možné samostatně a efektivně propagovat a prodávat vlastní projekty.",
+      "status": "in-progress",
+      "created": "2026-07-19T01:38:15.749718",
+      "current_step": 1,
+      "total_steps": 6
+    },
+    {
+      "topic": "Základy makroekonomie",
+      "goal": "Získat hluboké porozumění makroekonomickým indikátorům a vládní politice pro profesionální uplatnění a schopnost vysvětlit je ostatním.",
+      "status": "in-progress",
+      "created": "2026-07-19T02:34:02.046808",
+      "current_step": 1,
+      "total_steps": 4,
+      "user_context": {
+        "knowledge_level": "Středně pokročilý — mám praktické zkušenosti",
+        "learning_style": "Čtení článků a knih, Sledování videí, Diskuze a debaty",
+        "depth": "Hluboké porozumění (expert — umět to učit druhé)"
+      }
     }
   ],
   "stats": {
-    "total_sessions": 1,
+    "total_sessions": 4,
     "total_study_time_minutes": 0,
     "quizzes_passed": 0,
     "knowledge_notes": 0

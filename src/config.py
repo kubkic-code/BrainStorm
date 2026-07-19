@@ -28,7 +28,7 @@ SYSTEM_PATH: Path = VAULT_PATH / "_system"
 
 # ── Gemini API ─────────────────────────────────────────────────────────
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL: str = "gemini-flash-latest"
+GEMINI_MODEL: str = "gemini-flash-lite-latest"
 GEMINI_EMBEDDING_MODEL: str = "text-embedding-004"
 
 # ── Nastavení agentů ──────────────────────────────────────────────────
@@ -37,6 +37,13 @@ MAX_RETRIES: int = 3
 RETRY_BASE_DELAY: float = 2.0  # sekundy (exponenciální backoff)
 AGENT_TEMPERATURE: float = 0.7
 
+# ── Limity generování ────────────────────────────────────────────────
+MAX_STEPS: int = 8           # Maximální počet kroků v roadmapě
+MAX_TASKS_PER_STEP: int = 6  # Maximální počet úkolů na krok
+QUIZ_QUICK_COUNT: int = 4    # Počet rychlých otázek v kvízu
+QUIZ_OPEN_COUNT: int = 1     # Počet otevřených otázek v kvízu
+QUIZ_PASS_THRESHOLD: int = 3 # Minimální skóre rychlých otázek pro úspěch
+
 # ── Spaced Repetition (SM-2) ─────────────────────────────────────────
 SR_INITIAL_INTERVAL: int = 1   # dny
 SR_INITIAL_EASE: float = 2.5
@@ -44,4 +51,4 @@ SR_MIN_EASE: float = 1.3
 
 # ── Metadata aplikace ────────────────────────────────────────────────
 APP_NAME: str = "BrainStorm"
-APP_VERSION: str = "0.1.0"
+APP_VERSION: str = "2.0.0"

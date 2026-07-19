@@ -1,0 +1,30 @@
+{
+  "01_analyza_klicovych_slov": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "02_zaklady_on_page_seo": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "03_uvod_do_google_ads": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "04_navrh_textu_vyhledavaci_reklamy": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  }
+}

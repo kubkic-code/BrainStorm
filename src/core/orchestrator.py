@@ -4,6 +4,8 @@ Zodpovědnosti:
 - Inicializace vault struktury
 - Koordinace agentů a file manageru
 - Správa systémového stavu (state.json)
+- Řízení generovacího pipeline (otázky → roadmapa → detaily)
+- Správa kvízů a odškrtávání
 """
 from __future__ import annotations
 
@@ -11,7 +13,7 @@ import json
 import logging
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from src.agents.planner_agent import PlannerAgent
 from src.config import (
@@ -38,7 +40,7 @@ class Orchestrator:
     """
 
     def __init__(self) -> None:
-        """Inicializace orchestrátoru s file managerem."""
+        """Inicializace orchestrátoru s file managerem a plánovačem."""
         self._file_manager: FileManager = FileManager()
         self._planner: PlannerAgent | None = None
 
@@ -97,7 +99,7 @@ class Orchestrator:
         state_file = SYSTEM_PATH / "state.json"
         if not state_file.exists():
             initial_state: dict[str, Any] = {
-                "version": "0.1.0",
+                "version": "2.0.0",
                 "created": datetime.now().isoformat(),
                 "active_roadmaps": [],
                 "stats": {
@@ -151,82 +153,137 @@ class Orchestrator:
             encoding="utf-8",
         )
 
-    # ── Učební cyklus ────────────────────────────────────────────────
+    # ── Generovací pipeline ──────────────────────────────────────────
 
-    def start_learning(self, goal: str) -> tuple[PlannerAgent, str]:
-        """Spustí nový učební cyklus.
+    def _ensure_planner(self) -> PlannerAgent:
+        """Vytvoří PlannerAgent pokud neexistuje, jinak vrátí existující."""
+        if self._planner is None:
+            self._planner = PlannerAgent()
+        return self._planner
 
-        Vytvoří Plánovač agenta a zahájí klarifikační fázi.
+    def get_questions(self, goal: str) -> list[dict[str, Any]]:
+        """Vygeneruje klarifikační otázky pro učební cíl.
 
         Args:
             goal: Učební cíl od uživatele.
 
         Returns:
-            Tuple (planner_agent, first_response).
+            Seznam otázek (viz PlannerAgent.generate_questions).
 
         Raises:
             ValueError: Pokud není nastaven API klíč.
         """
-        self._planner = PlannerAgent()
-        first_response = self._planner.clarify(goal)
-        logger.info("Učební cyklus zahájen: '%s'", goal)
-        return self._planner, first_response
+        planner = self._ensure_planner()
+        return planner.generate_questions(goal)
 
-    def continue_conversation(self, user_input: str) -> str:
-        """Pokračuje v klarifikační konverzaci s Plánovačem.
+    def generate_roadmap_structure(
+        self,
+        goal: str,
+        answers: list[dict[str, Any]],
+    ) -> dict[str, Any]:
+        """Vygeneruje hlavní strukturu roadmapy (bez detailů sub-tasků).
 
         Args:
-            user_input: Odpověď uživatele.
+            goal: Učební cíl.
+            answers: Odpovědi na klarifikační otázky.
 
         Returns:
-            Odpověď Plánovače.
-
-        Raises:
-            RuntimeError: Pokud neexistuje aktivní session.
+            Slovník s roadmapou (topic, goal, steps, tasks).
         """
-        if self._planner is None:
-            raise RuntimeError(
-                "Žádná aktivní session. Spusť nejdřív 'py run.py learn'."
-            )
-        return self._planner.follow_up(user_input)
+        planner = self._ensure_planner()
+        return planner.generate_roadmap(goal, answers)
 
-    def generate_and_save_roadmap(self) -> dict[str, Any]:
-        """Vygeneruje roadmapu z konverzace a uloží ji do vaultu.
+    def enrich_with_details(
+        self,
+        roadmap: dict[str, Any],
+        user_context: dict[str, Any],
+        on_progress: Callable[[int, int, str], None] | None = None,
+    ) -> dict[str, dict[str, Any]]:
+        """Pro každý task v roadmapě vygeneruje detailní obsah.
 
-        Kompletní pipeline:
-        1. PlannerAgent generuje JSON roadmapu
-        2. FileManager vytvoří soubory v Obsidian vaultu
-        3. Aktualizuje se systémový stav
+        Volá PlannerAgent.generate_subtask_detail() pro každý úkol.
+
+        Args:
+            roadmap: Roadmapa z generate_roadmap_structure().
+            user_context: Kontext uživatele (knowledge_level, learning_style, depth).
+            on_progress: Volitelný callback pro progress reporting.
+                         Podpis: (current, total, description) -> None.
 
         Returns:
-            Slovník s vygenerovanou roadmapou.
-
-        Raises:
-            RuntimeError: Pokud neexistuje aktivní session.
+            Slovník mapující "{step_order}_{task_slug}" na detail dict.
         """
-        if self._planner is None:
-            raise RuntimeError(
-                "Žádná aktivní session. Spusť nejdřív 'py run.py learn'."
-            )
+        planner = self._ensure_planner()
+        topic: str = roadmap.get("topic", "")
+        subtask_details: dict[str, dict[str, Any]] = {}
 
-        # 1. Generování JSON roadmapy přes Gemini API
-        logger.info("Generuji roadmapu...")
-        roadmap: dict[str, Any] = self._planner.generate_roadmap()
-        topic = roadmap.get("topic", "Neznámé")
-        logger.info("Roadmapa vygenerována: '%s'", topic)
+        # Spočítat celkový počet tasků
+        total_tasks = sum(
+            len(step.get("tasks", []))
+            for step in roadmap.get("steps", [])
+        )
+        current_task = 0
 
-        # 2. Vytvoření souborů ve vaultu
-        created_files = self._file_manager.create_roadmap_structure(roadmap)
+        for step in roadmap.get("steps", []):
+            step_order: int = step.get("order", 0)
+            for task_idx, task in enumerate(step.get("tasks", [])):
+                current_task += 1
+                task_title = task.get("title", "?")
+                task_slug = task.get("slug", f"task_{task_idx + 1}")
+
+                if on_progress:
+                    on_progress(
+                        current_task,
+                        total_tasks,
+                        f"Krok {step_order}: {task_title}",
+                    )
+
+                # Přidat pořadí do task dict pokud chybí
+                task_with_order = {**task, "order": task_idx + 1}
+
+                detail = planner.generate_subtask_detail(
+                    topic=topic,
+                    step=step,
+                    task=task_with_order,
+                    context=user_context,
+                )
+
+                detail_key = f"{step_order}_{task_slug}"
+                subtask_details[detail_key] = detail
+
+        logger.info(
+            "Vygenerováno %d detailů sub-tasků.", len(subtask_details)
+        )
+        return subtask_details
+
+    def save_roadmap(
+        self,
+        roadmap: dict[str, Any],
+        subtask_details: dict[str, dict[str, Any]],
+    ) -> list[Path]:
+        """Uloží roadmapu se všemi detaily do Obsidian vaultu.
+
+        Args:
+            roadmap: Roadmapa z generate_roadmap_structure().
+            subtask_details: Vygenerované detaily z enrich_with_details().
+
+        Returns:
+            Seznam cest ke všem vytvořeným souborům.
+        """
+        # Vytvoření souborů ve vaultu
+        created_files = self._file_manager.create_roadmap_structure(
+            roadmap=roadmap,
+            subtask_details=subtask_details,
+        )
         logger.info(
             "Vytvořeno %d souborů pro roadmapu '%s'.",
             len(created_files),
-            topic,
+            roadmap.get("topic", "?"),
         )
 
-        # 3. Aktualizace systémového stavu
+        # Aktualizace systémového stavu
         self._update_state(roadmap)
 
-        return roadmap
+        return created_files
 
     def _update_state(self, roadmap: dict[str, Any]) -> None:
         """Aktualizuje state.json s informacemi o nové roadmapě."""
@@ -237,7 +294,7 @@ class Orchestrator:
         except (FileNotFoundError, json.JSONDecodeError):
             logger.warning("state.json poškozený nebo chybí, vytvářím nový.")
             state = {
-                "version": "0.1.0",
+                "version": "2.0.0",
                 "active_roadmaps": [],
                 "stats": {
                     "total_sessions": 0,
@@ -264,6 +321,50 @@ class Orchestrator:
 
         self._write_json(state_file, state)
         logger.info("Systémový stav aktualizován.")
+
+    # ── Kvízy ────────────────────────────────────────────────────────
+
+    def get_pending_quizzes(self) -> list[dict[str, Any]]:
+        """Vrátí seznam všech sub-tasků s nesplněným kvízem.
+
+        Returns:
+            Seznam slovníků s informacemi o pending kvízech.
+        """
+        return self._file_manager.find_pending_quizzes()
+
+    def load_quiz(self, subtask_path: Path) -> dict[str, Any]:
+        """Načte kvíz data pro konkrétní sub-task.
+
+        Args:
+            subtask_path: Cesta k sub-task .md souboru.
+
+        Returns:
+            Slovník s quiz daty (quick_questions, open_question).
+        """
+        return self._file_manager.load_quiz_data(subtask_path)
+
+    def complete_quiz(self, subtask_path: Path) -> None:
+        """Označí sub-task jako dokončený po úspěšném kvízu.
+
+        Automaticky odškrtne checkbox v tasks.md
+        a aktualizuje progress v _roadmap.md.
+
+        Args:
+            subtask_path: Cesta k sub-task .md souboru.
+        """
+        self._file_manager.mark_task_complete(subtask_path)
+
+        # Aktualizace statistik
+        state_file = SYSTEM_PATH / "state.json"
+        try:
+            state = json.loads(state_file.read_text(encoding="utf-8"))
+            state.setdefault("stats", {})
+            state["stats"]["quizzes_passed"] = (
+                state["stats"].get("quizzes_passed", 0) + 1
+            )
+            self._write_json(state_file, state)
+        except (FileNotFoundError, json.JSONDecodeError) as e:
+            logger.warning("Nelze aktualizovat statistiky: %s", e)
 
     # ── Status ───────────────────────────────────────────────────────
 

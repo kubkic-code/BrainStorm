@@ -1,0 +1,30 @@
+{
+  "01_nastaveni_business_suite": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "02_meta_blueprint_zaklady": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "03_navrh_reklamni_kampane": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  },
+  "04_priprava_kreativ_reklamy": {
+    "quick_questions": [],
+    "open_question": {
+      "question": "",
+      "model_answer": ""
+    }
+  }
+}

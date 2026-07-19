@@ -1,12 +1,18 @@
+import os
+from dotenv import load_dotenv
 from google import genai
 
-# Sem vlož ten svůj nový API klíč (nech ho v uvozovkách)
-KLIC = "tvůj_api_klíč_zde"
+load_dotenv()
+KLIC = os.getenv("GEMINI_API_KEY")
+
+if not KLIC:
+    print("CHYBA: GEMINI_API_KEY nebyl nalezen v .env")
+    exit(1)
 
 client = genai.Client(api_key=KLIC)
 
 print("Hledám všechny dostupné modely pro tvůj klíč...\n")
 
-# Jednoduše vypíšeme úplně všechno, co Google vrátí
 for model in client.models.list():
-    print(model.name)
+    if "flash" in model.name.lower():
+        print(f"Nalezen Flash model: {model.name}")

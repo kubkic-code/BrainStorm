@@ -1,0 +1,210 @@
+{
+  "01_studium_marketingoveho_mixu": {
+    "quick_questions": [
+      {
+        "question": "Co přesně vyjadřuje složka 'Place' v moderním digitálním marketingu?",
+        "choices": [
+          "Fyzickou adresu sídla vaší firmy.",
+          "Platformu nebo web, kde si zákazník může produkt snadno zakoupit online.",
+          "Geografické umístění vašich serverů.",
+          "Pozici vašeho webu ve vyhledávači Google."
+        ],
+        "correct_index": 1,
+        "explanation": "V digitální éře představuje 'Place' prodejní kanály (e-shop, landing page, App Store), kde dochází k samotnému nákupu."
+      },
+      {
+        "question": "Jak se nazývá cenová strategie, která se odvíjí od přínosu a hodnoty, kterou produkt přináší zákazníkovi?",
+        "choices": [
+          "Nákladové naceňování (Cost-plus pricing)",
+          "Penetrační naceňování",
+          "Naceňování podle hodnoty (Value-based pricing)",
+          "Dumpingová cena"
+        ],
+        "correct_index": 2,
+        "explanation": "Value-based pricing se zaměřuje na to, jakou hodnotu (úsporu času, vyřešení problému) produkt pro zákazníka má, a podle toho určuje cenu."
+      },
+      {
+        "question": "Která složka 4P se nejvíce zabývá tvorbou videí na YouTube a psaním příspěvků na sociální sítě?",
+        "choices": [
+          "Product",
+          "Price",
+          "Place",
+          "Promotion"
+        ],
+        "correct_index": 3,
+        "explanation": "Tvorba obsahu a komunikace se zákazníky spadá pod 'Promotion' (Propagaci), jejímž cílem je dostat produkt do povědomí lidí."
+      },
+      {
+        "question": "Proč je důležité definovat 'Product' jako řešení problému, a ne jen jako soubor funkcí?",
+        "choices": [
+          "Protože zákazníci nekupují funkce, ale chtějí vyřešit své konkrétní potřeby a starosti.",
+          "Ušetří to peníze při programování nebo výrobě.",
+          "Umožňuje to platit nižší daně z prodeje.",
+          "Funkce produktu nikoho nezajímají, důležitý je pouze design."
+        ],
+        "correct_index": 0,
+        "explanation": "Lidé si kupují produkty proto, aby jim usnadnily život nebo vyřešily problém. Zaměření na řešení (benefit) prodává mnohem lépe než pouhý seznam technických parametrů."
+      }
+    ],
+    "open_question": {
+      "question": "Představ si, že chceš vysvětlit marketingový mix (4P) desetiletému dítěti, které si chce otevřít na ulici stánek s domácí limonádou. Jak bys mu to popsal?",
+      "model_answer": "Představ si, že chceš v létě prodávat sousedům limonádu. Aby se ti to povedlo, musíš vyřešit čtyři věci:\n\n1. **Produkt (Product):** To je tvoje limonáda. Musí skvěle chutnat, být studená a třeba v ní mít hezké brčko, aby z ní měli lidé radost.\n2. **Cena (Price):** Za kolik ji budeš prodávat. Nesmí být moc drahá, aby si ji děti mohly koupit z kapesného, ale ani moc levná, aby ti zbylo na nákup dalších citronů.\n3. **Místo (Place):** Kde budeš stát. Když si stoupneš k silnici, nikdo se nezastaví. Ale když si dáš stoleček k dětskému hřišti, kde mají všichni žízeň, máš vyhráno.\n4. **Propagace (Promotion):** Jak o sobě dáš vědět. Můžeš namalovat barevnou ceduli, nebo nahlas volat na kamarády, že máš tu nejlepší citronádu v ulici.\n\nKdyž tyhle čtyři věci správně propojíš, tvoje limonáda bude mít obrovský úspěch!"
+    }
+  },
+  "02_definice_hodnoty_projektu": {
+    "quick_questions": [
+      {
+        "question": "Co je hlavním cílem hodnotové nabídky (Value Proposition)?",
+        "choices": [
+          "Ukázat kompletní ceník všech produktů a služeb",
+          "Rychle a jasně vysvětlit zákazníkovi, proč si vybrat právě náš produkt",
+          "Získat co nejvíce sledujících na sociálních sítích",
+          "Vytvořit technickou dokumentaci pro programátory"
+        ],
+        "correct_index": 1,
+        "explanation": "Hodnotová nabídka musí okamžitě komunikovat jedinečný přínos pro zákazníka, aby pochopil, proč má nakoupit u vás a ne u konkurence."
+      },
+      {
+        "question": "Co vyjadřuje zkratka USP v marketingu?",
+        "choices": [
+          "User Standard Protocol",
+          "Unique Selling Proposition",
+          "Universal Sales Product",
+          "Ultimate Security Program"
+        ],
+        "correct_index": 1,
+        "explanation": "USP (Unikátní prodejní argument) je to, čím se odlišujete od konkurence a proč by si zákazník měl vybrat právě vás."
+      },
+      {
+        "question": "Která z těchto možností nejlépe definuje marketingový pojem 'Pain Point'?",
+        "choices": [
+          "Množství peněz, které zákazník utratí za reklamu",
+          "Konkrétní frustrace nebo problém, který zákazník aktivně řeší",
+          "Oblíbená barva loga naší značky",
+          "Počet odběratelů na našem YouTube kanálu"
+        ],
+        "correct_index": 1,
+        "explanation": "Pain Point je 'bolestivé místo' neboli reálný problém, který zákazníka trápí a na který vy nabízíte řešení."
+      },
+      {
+        "question": "Proč není ideální postavit celou hodnotovou nabídku pouze na tvrzení 'Jsme nejlevnější'?",
+        "choices": [
+          "Protože levné věci nikdo nekupuje",
+          "Protože vás konkurence může snadno podstřelit nižší cenou a vy přijdete o marži",
+          "Protože to odporuje mezinárodním zákonům o reklamě",
+          "Protože lidé raději platí více peněz za stejnou kvalitu"
+        ],
+        "correct_index": 1,
+        "explanation": "Cenová válka je nebezpečná. Konkurence může cenu snížit ještě víc a vy nebudete mít dostatek financí na rozvoj projektu."
+      }
+    ],
+    "open_question": {
+      "question": "Představ si, že ti je 10 let a chceš kamarádům na hřišti vysvětlit, co je to 'hodnotová nabídka'. Jak bys jim to popsal na příkladu stánku s citronádou?",
+      "model_answer": "Představ si, že si s kamarádem otevřeš na ulici stánek s citronádou. Kolem ale prodávají citronádu i další děti. Tvoje 'hodnotová nabídka' je to, čím nalákáš lidi právě k tvému stánku. Například jim řekneš: 'Naše citronáda je sice stejně sladká jako od vedle, ale my do ní dáváme svítící brčka a ledové kostky ve tvaru dinosaurů!' Tím vyřešíš jejich problém (mají žízeň a chtějí něco studeného) a zároveň jim dáš super důvod (dinosauří led a brčko), proč jít k tobě a ne ke konkurenci. To je hodnotová nabídka – prostě důvod, proč jít za tebou."
+    }
+  },
+  "03_tvorba_persona_zakaznika": {
+    "quick_questions": [
+      {
+        "question": "Proč v marketingu vytváříme personu ideálního zákazníka?",
+        "choices": [
+          "Abychom mohli ignorovat všechny ostatní lidi na světě.",
+          "Abychom lépe pochopili potřeby konkrétního člověka a přizpůsobili mu naši komunikaci a produkt.",
+          "Je to pouze formální krok pro investory, který nemá reálné využití.",
+          "Abychom zjistili přesnou adresu našich budoucích zákazníků."
+        ],
+        "correct_index": 1,
+        "explanation": "Persona nám pomáhá zhmotnit naši cílovou skupinu do jednoho konkrétního člověka, což nám usnadňuje psaní textů a tvorbu produktu přímo na míru."
+      },
+      {
+        "question": "Co z následujícího patří mezi psychografické údaje?",
+        "choices": [
+          "Věk 25 let a bydliště v Brně.",
+          "Měsíční příjem 35 000 Kč.",
+          "Zájem o ekologii, sledování herních streamů a hodnota svobody.",
+          "Práce na pozici IT specialisty."
+        ],
+        "correct_index": 2,
+        "explanation": "Psychografie se zabývá vnitřním světem zákazníka – jeho zájmy, hodnotami, postoji a životním stylem."
+      },
+      {
+        "question": "Co přesně vyjadřuje pojem 'Pain Point'?",
+        "choices": [
+          "Fyzická bolest, kterou zákazník cítí při používání špatného produktu.",
+          "Cena, kterou je zákazník ochoten zaplatit za produkt.",
+          "Problém, překážka nebo frustrace, kterou zákazník řeší a s níž mu váš produkt může pomoci.",
+          "Místo na webové stránce, kde zákazníci nejčastěji klikají."
+        ],
+        "correct_index": 2,
+        "explanation": "Pain Point (bod bolesti) je klíčový problém zákazníka. Pokud ho dokážete vyřešit, máte vyhráno a zákazník si váš produkt rád koupí."
+      },
+      {
+        "question": "Pokud vaše persona tráví čas hlavně na TikToku a Discordu, kde byste měli primárně propagovat svůj produkt?",
+        "choices": [
+          "V tištěných novinách a letácích do schránky.",
+          "Na LinkedInu pomocí dlouhých odborných článků.",
+          "Na TikToku pomocí krátkých videí a aktivní účastí v Discord komunitách.",
+          "Na Facebooku prostřednictvím placených bannerů pro starší generaci."
+        ],
+        "correct_index": 2,
+        "explanation": "Marketing musí probíhat tam, kde vaše cílová skupina přirozeně tráví čas. Pokud jsou na TikToku a Discordu, musíte tam být i vy."
+      }
+    ],
+    "open_question": {
+      "question": "Vysvětli, co je to 'marketingová persona', jako by mi bylo 10 let.",
+      "model_answer": "Představ si, že chceš prodat novou hračku – třeba super rychlé autíčko na dálkové ovládání. Místo toho, abys chodil po ulici a nabízel ho úplně každému (i staré babičce, kterou hračky nezajímají), si v hlavě vymyslíš jednoho kluka. Pojmenuješ ho třeba Tomáš, je mu 9 let, miluje závody, kouká na videa o autech na YouTube a strašně ho štve, když se mu stará autíčka hned rozbijí. Tomáš je tvoje 'persona'. Teď, když víš, kdo Tomáš je a co se mu líbí, můžeš mu ukázat své autíčko přesně tak, aby z něj byl nadšený. Persona je prostě tvůj vymyšlený nejlepší kamarád, kterému chceš pomoct a udělat mu radost svým produktem."
+    }
+  },
+  "04_analyza_konkurence": {
+    "quick_questions": [
+      {
+        "question": "Co je hlavním cílem jednoduché analýzy konkurence?",
+        "choices": [
+          "Přesně zkopírovat všechno, co konkurence dělá dobře.",
+          "Najít mezery na trhu a inspirovat se tím, co funguje a co naopak chybí.",
+          "Zahltit konkurenci negativními komentáři na sociálních sítích.",
+          "Zjistit osobní údaje majitelů konkurenčních firem."
+        ],
+        "correct_index": 1,
+        "explanation": "Analýza konkurence slouží k tomu, abyste pochopili trh, našli své jedinečné místo (USP) a poučili se z chyb i úspěchů ostatních."
+      },
+      {
+        "question": "Pokud prodáváte zdravé energetické tyčinky, kdo je vaší NEPŘÍMOU konkurencí?",
+        "choices": [
+          "Jiná značka vyrábějící velmi podobné zdravé tyčinky.",
+          "Výrobce čerstvého ovoce nebo balené kávy v plechovce.",
+          "Nikdo, zdravé tyčinky nemají nepřímou konkurenci.",
+          "E-shop, který prodává proteinové prášky."
+        ],
+        "correct_index": 1,
+        "explanation": "Nepřímá konkurence uspokojuje stejnou potřebu (rychlý zdroj energie/svačina), ale nabízí úplně jiný produkt (ovoce nebo káva)."
+      },
+      {
+        "question": "Proč je užitečné číst komentáře pod příspěvky konkurence?",
+        "choices": [
+          "Abyste tam mohli vkládat reklamu na svůj vlastní projekt.",
+          "Abyste zjistili, co zákazníkům u konkurence vadí nebo co jim chybí.",
+          "Nemá to žádný význam, lidé v komentářích jen ztrácejí čas.",
+          "Abyste nahlásili jejich účet pro porušování pravidel."
+        ],
+        "correct_index": 1,
+        "explanation": "V komentářích zákazníci často vyjadřují své frustrace (např. 'škoda, že nemáte bezlepkovou verzi'). To vám dává skvělou příležitost nabídnout řešení."
+      },
+      {
+        "question": "Co vyjadřuje pojem 'Tone of Voice'?",
+        "choices": [
+          "Hlasitost, s jakou mluví herci v reklamním videu.",
+          "Způsob a styl, jakým značka komunikuje se svými zákazníky (např. tykání vs. vykání).",
+          "Hudební podkres, který značka používá ve svých podcastech.",
+          "Počet sledujících na sociální síti TikTok."
+        ],
+        "correct_index": 1,
+        "explanation": "Tone of Voice (tón komunikace) určuje, zda značka působí přátelsky, rebelsky, odborně nebo velmi formálně."
+      }
+    ],
+    "open_question": {
+      "question": "Vysvětli mi, co je to 'analýza konkurence', jako by mi bylo 10 let.",
+      "model_answer": "Představ si, že si chceš na ulici otevřít stánek s citronádou. Než začneš míchat sirup, projdeš se po okolí a podíváš se na ostatní stánky. Zjistíš, že kluk na rohu prodává sladkou citronádu za 20 korun, ale nemá led. Holka u parku zase prodává kyselou citronádu s ledem za 30 korun, ale je k lidem hrozně nepříjemná. Analýza konkurence znamená přesně tohle: podívat se, co dělají ostatní, abys ty mohl udělat tu nejlepší citronádu s ledem, prodávat ji s úsměvem za skvělou cenu a všichni chodili jen k tobě!"
+    }
+  }
+}
